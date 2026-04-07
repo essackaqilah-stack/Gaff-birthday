@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Gaff 💜</title>
+<style>
+body { margin:0; font-family:'Segoe UI', sans-serif; background:linear-gradient(135deg,#1a001f,#3b0a57); color:white; display:flex; justify-content:center; align-items:center; height:100vh; overflow:hidden; }
+.container { text-align:center; max-width:600px; display:none; animation:fadeIn 1.5s; }
+.container.active { display:block; }
+h1 { font-size:2.5em; }
+button { margin-top:20px; padding:12px 25px; border:none; border-radius:25px; background:#a855f7; color:white; font-size:1em; cursor:pointer; transition:0.3s; }
+button:hover { background:#9333ea; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+.stars { position:absolute; width:100%; height:100%; background:url('https://www.transparenttextures.com/patterns/stardust.png'); opacity:0.3; }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<audio id="bg-music" loop autoplay muted>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<div class="container active" id="page1">
+  <h1>Happy Birthday Gaff 💜</h1>
+  <p>All these years and you're still my favourite person.</p>
+  <button data-next="page2">Next →</button>
+</div>
+
+<div class="container" id="page2">
+  <h1>Wait… before anything 👀</h1>
+  <p>I hope you didn't think i wouldn't try anything kinda cool this year.</p>
+  <button data-next="page3">Okay fine →</button>
+</div>
+
+<div class="container" id="page3">
+  <h1>For you 💜</h1>
+  <video id="birthday-video" width="100%" controls>
+    <source src="https://drive.google.com/uc?export=download&id=1C7o949_6cbZ0jHVlNmO_e6iz_5gXtakU" type="video/mp4">
+</video>
+  <button data-next="page4">One more thing →</button>
+</div>
+
+<div class="container" id="page4">
+  <h1>Final message 💌</h1>
+  <p>
+   yk how we always say, something goes fast and slow at the same time, 
+   sometimes i feel like that with our friendship, it changes but i still think of you the same way 
+  (i feel like it makes sense the way im explaining it) but im not sure, you're so ingrianed in my life,
+ i know no matter what, if u judge me, you wont think diffrently of me and i treasure that sincerely <3. 
+I consider you a safe space and I hope i offer some comfort to you as well. 
+I love you💜
+  </p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const music = document.getElementById("bg-music");
+  const video = document.getElementById("birthday-video");
+
+  // Play music after first click
+  function startMusic() {
+    music.muted = false;
+    music.play();
+  }
+
+  function nextPage(current, next) {
+    document.getElementById(current).classList.remove("active");
+    document.getElementById(next).classList.add("active");
+    startMusic();
+  }
+
+  // Attach buttons instantly
+  document.querySelectorAll("button[data-next]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const current = btn.closest(".container").id;
+      const next = btn.getAttribute("data-next");
+      nextPage(current, next);
+    });
+  });
+
+  // Pause music while video plays, resume when paused or ended
+  video.addEventListener("play", () => music.pause());
+  video.addEventListener("pause", () => music.play());
+  video.addEventListener("ended", () => music.play());
+});
+</script>
+
+</body>
+</html>
